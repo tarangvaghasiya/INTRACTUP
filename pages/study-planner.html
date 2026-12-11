@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — InteractUp</title>
+  <meta name="description" content="Plan focused study sprints, manage daily study tasks, run a built-in Pomodoro timer, and organize your weekly learning rhythm on InteractUp." />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/core/common.css" />
+  <link rel="stylesheet" href="../css/pages/study-planner.css" />
+  <script src="../js/core/common.js" defer></script>
+  <script src="../js/pages/study-planner.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark brand-logo-badge"><img src="../assets/logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+        <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="study-planner.html" class="active" aria-current="page">Study Planner</a>
+        <a href="immersion.html">Immersion</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact &amp; Apply</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" fill="currentColor" />
+              <path d="M17.5 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z" fill="currentColor" opacity="0.85" />
+            </svg>
+          </span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="../index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="study-planner.html" class="drawer-link active" aria-current="page">Study Planner</a>
+      <a href="immersion.html" class="drawer-link">University Immersion</a>
+      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="profile.html" class="drawer-link">Profile</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">Join Official WhatsApp</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="subpage-hero" data-section-desc="Study Planner Hero: Pomodoro sprint timer & task stats">
+      <div class="container planner-hero-grid">
+        <div>
+          <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span>/</span><span>Study Planner</span>
+          </nav>
+          <div class="pill-badge hero-anim" style="--delay: 80ms">
+            <span class="pulse-dot"></span><span>Focus Sprint Timer • Local Auto-Save • Study Rhythm</span>
+          </div>
+          <h1 class="subpage-hero-title hero-anim" style="--delay: 140ms">
+            Plan Deep <span class="serif-italic gradient-text">Study</span> &amp; Speaking Sprints
+          </h1>
+          <p class="subpage-hero-sub hero-anim" style="--delay: 220ms">
+            Stay consistent without burnout. Run focused 25-minute Pomodoro study blocks, organize your weekly syllabus alongside fluency practice, and track every completed sprint in your browser.
+          </p>
+
+          <div class="hero-stats hero-anim" style="--delay: 300ms">
+            <div class="stat-item"><strong id="plannerTotalCount">0</strong><span>Planned Tasks</span></div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item"><strong id="plannerDoneCount">0</strong><span>Completed Tasks</span></div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item"><strong id="plannerSprintCount">0</strong><span>Focus Sprints Done</span></div>
+          </div>
+        </div>
+
+        <aside class="sub-card spotlight-card tilt-card planner-timer-card hero-anim" style="--delay: 240ms">
+          <div class="timer-head">
+            <span class="slide-tag tag-coral">Live Study Timer</span>
+            <span class="timer-status-badge" id="timerModeBadge">25m Focus</span>
+          </div>
+
+          <div class="timer-mode-tabs" role="tablist" aria-label="Timer modes">
+            <button type="button" class="timer-mode-btn active" data-mode="focus" data-minutes="25">Focus 25m</button>
+            <button type="button" class="timer-mode-btn" data-mode="short" data-minutes="5">Break 5m</button>
+            <button type="button" class="timer-mode-btn" data-mode="deep" data-minutes="45">Deep 45m</button>
+          </div>
+
+          <div class="planner-ring-wrap">
+            <svg class="planner-ring" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="planner-ring-bg" cx="70" cy="70" r="60" />
+              <circle class="planner-ring-progress" id="plannerRing" cx="70" cy="70" r="60" />
+            </svg>
+            <div class="planner-ring-center">
+              <strong id="plannerClock">25:00</strong>
+              <small id="plannerClockState">Ready to focus</small>
+            </div>
+          </div>
+
+          <div class="planner-timer-actions">
+            <button type="button" class="btn btn-primary" id="plannerStartBtn">Start Sprint</button>
+            <button type="button" class="btn btn-glass" id="plannerResetBtn">Reset</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-compact-top" data-section-desc="Task Board: Add, filter and complete study tasks">
+      <div class="container planner-workspace">
+        <article class="sub-card spotlight-card reveal reveal-left">
+          <span class="eyebrow">Add Study Block</span>
+          <h2>New <span class="serif-italic gradient-text">Study Task</span></h2>
+          <p>Break large topics into crisp 25–60 minute blocks so every study session has a clear finish line.</p>
+
+          <form class="contact-form" id="plannerTaskForm">
+            <div class="form-field">
+              <label for="taskTitle">Topic or Task</label>
+              <input type="text" id="taskTitle" required maxlength="100" placeholder="e.g. Revise Financial Ratios + 30s Pitch" />
+            </div>
+
+            <div class="two-col-grid">
+              <div class="form-field">
+                <label for="taskCategory">Track</label>
+                <select id="taskCategory">
+                  <option value="Core Study">Core Study</option>
+                  <option value="Speaking & Debate">Speaking &amp; Debate</option>
+                  <option value="Case & Reading">Case &amp; Reading</option>
+                  <option value="Revision">Revision</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="taskDay">Schedule Day</label>
+                <select id="taskDay">
+                  <option value="Mon">Monday</option>
+                  <option value="Tue">Tuesday</option>
+                  <option value="Wed">Wednesday</option>
+                  <option value="Thu">Thursday</option>
+                  <option value="Fri">Friday</option>
+                  <option value="Sat">Saturday</option>
+                  <option value="Sun">Sunday</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <div class="form-field">
+                <label for="taskMinutes">Duration (mins)</label>
+                <input type="number" id="taskMinutes" min="10" max="180" step="5" value="30" required />
+              </div>
+              <div class="form-field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="High">High Focus</option>
+                  <option value="Normal" selected>Standard</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add to Study Board +</button>
+          </form>
+        </article>
+
+        <article class="sub-card spotlight-card reveal reveal-right">
+          <div class="board-header-row">
+            <div>
+              <span class="eyebrow">Active Checklist</span>
+              <h2>Your <span class="serif-italic gradient-text">Study Board</span></h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearDoneTasksBtn">Clear Done</button>
+          </div>
+
+          <div class="board-progress-box">
+            <div class="board-progress-meta">
+              <span id="boardProgressLabel">0% completed</span>
+              <span id="boardMinutesLabel">0 mins planned</span>
+            </div>
+            <div class="board-progress-track">
+              <div class="board-progress-fill" id="boardProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="board-filters" role="group" aria-label="Filter study tasks">
+            <button type="button" class="filter-pill active" data-task-filter="all">All</button>
+            <button type="button" class="filter-pill" data-task-filter="pending">Pending</button>
+            <button type="button" class="filter-pill" data-task-filter="done">Completed</button>
+          </div>
+
+          <div class="planner-task-list" id="plannerTaskList" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" data-section-desc="Weekly Overview: Mon-Sun study distribution & methods">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Weekly Study Rhythm</span>
+          <h2>Mon–Sun <span class="serif-italic gradient-text">Workload</span> Map</h2>
+          <p>Click any day below to filter tasks for that day, or inspect how your study minutes balance across the week.</p>
+        </div>
+
+        <div class="week-grid reveal reveal-up" id="plannerWeekGrid"></div>
+
+        <div class="three-col-grid planner-methods-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <span class="slide-tag tag-coral">Method 01</span>
+            <h3>25-5 Active Recall</h3>
+            <p>Close your notes for the final 5 minutes of every sprint and summarize the core concept in 3 spoken sentences.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <span class="slide-tag tag-mint">Method 02</span>
+            <h3>Teach-Back Speaking</h3>
+            <p>Pair academic revision with a 30-second Speaker Booth drill—if you can explain it aloud simply, you own it.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <span class="slide-tag tag-amber">Method 03</span>
+            <h3>Weekend Peer Review</h3>
+            <p>Bring your toughest weekly case or topic into #mind-nutrients or Mock Press to stress-test your clarity with peers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark brand-logo-badge"><img src="../assets/logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+          <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="initiatives.html">Initiatives</a></li>
+          <li><a href="study-planner.html">Study Planner</a></li>
+          <li><a href="events.html">Events &amp; Gallery</a></li>
+          <li><a href="profile.html">Member Profile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="immersion.html">Delhi Immersion</a></li>
+          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="../index.html#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="../index.html#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">Chat on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">↑</button>
+</body>
+</html>
