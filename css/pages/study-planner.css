@@ -1,0 +1,370 @@
+/* =========================================================
+   STUDY PLANNER PAGE STYLES
+   ========================================================= */
+.planner-hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.planner-timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.timer-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.timer-head .slide-tag {
+  margin-bottom: 0;
+}
+
+.timer-status-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.timer-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.timer-mode-btn {
+  padding: 0.46rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: var(--cursor-hover);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.timer-mode-btn:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.timer-mode-btn.active {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  box-shadow: 0 8px 20px var(--btn-primary-shadow);
+}
+
+.planner-ring-wrap {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  display: grid;
+  place-items: center;
+}
+
+.planner-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.planner-ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+}
+
+.planner-ring-progress {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 376.99;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.planner-ring-center {
+  position: absolute;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.planner-ring-center strong {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-ring-center small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.planner-timer-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Workspace */
+.planner-workspace {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.board-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.board-progress-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.board-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.board-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.board-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-brand);
+  border-radius: 999px;
+  transition: width 0.35s var(--ease);
+}
+
+.board-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.board-filters .filter-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: var(--cursor-hover);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.board-filters .filter-pill.active,
+.board-filters .filter-pill:hover {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+}
+
+.planner-task-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.planner-task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.planner-task-item:hover {
+  border-color: var(--border-strong);
+}
+
+.planner-task-item.is-done {
+  opacity: 0.72;
+}
+
+.planner-task-item.is-done .task-item-title {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.task-check {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--coral);
+  cursor: var(--cursor-hover);
+}
+
+.task-item-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.28rem;
+}
+
+.task-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.task-pill {
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.task-pill.is-high {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+.task-delete-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: var(--cursor-hover);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.task-delete-btn:hover {
+  color: var(--coral);
+  background: var(--surface-solid);
+}
+
+.planner-empty {
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Weekly Workload Grid */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.week-day-card {
+  text-align: left;
+  padding: 1rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: var(--cursor-hover);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.week-day-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.week-day-card.active {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  box-shadow: 0 12px 26px var(--btn-primary-shadow);
+}
+
+.week-day-card strong {
+  font-size: 0.96rem;
+}
+
+.week-day-card span {
+  font-size: 0.78rem;
+  opacity: 0.86;
+}
+
+.week-day-bar {
+  margin-top: 0.35rem;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.week-day-bar i {
+  display: block;
+  height: 100%;
+  background: var(--coral);
+  border-radius: 999px;
+}
+
+.week-day-card.active .week-day-bar i {
+  background: #ffffff;
+}
+
+.planner-methods-grid {
+  margin-top: 1rem;
+}
+
+@media (max-width: 980px) {
+  .planner-hero-grid,
+  .planner-workspace {
+    grid-template-columns: 1fr;
+  }
+  .week-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .week-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

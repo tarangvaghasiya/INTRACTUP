@@ -1,0 +1,430 @@
+/* =========================================================
+   PROFILE PAGE — EDITORIAL MEMBER PASS & DASHBOARD
+   ========================================================= */
+.profile-hero {
+  padding: clamp(5.5rem, 8.5vw, 7.5rem) 0 clamp(2.5rem, 4.5vw, 3.5rem);
+  position: relative;
+}
+
+.profile-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.profile-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.profile-hero-title {
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.profile-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--coral);
+}
+
+.profile-headline {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.25rem;
+}
+
+.profile-location {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  margin: 0 0 1.1rem;
+}
+
+.profile-bio {
+  max-width: 58ch;
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-copy-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--coral);
+  margin-top: 0.25rem;
+}
+
+/* Right-Side Member Pass Card */
+.member-pass-card {
+  background: linear-gradient(135deg, #12151c 0%, #1e2433 60%, #3a3122 100%) !important;
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  color: #f4f1ea;
+  box-shadow: 0 24px 56px rgba(17, 24, 39, 0.24);
+}
+
+[data-theme="dark"] .member-pass-card {
+  background: linear-gradient(135deg, #10131a 0%, #181d29 60%, #2d2518 100%) !important;
+  border-color: rgba(212, 175, 106, 0.36);
+}
+
+.member-pass-top {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.profile-avatar-lg {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  background: #f8f7f4;
+  color: #12151c;
+  border: 2.5px solid rgba(212, 175, 106, 0.72);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.member-pass-meta small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e6c88c;
+  margin-bottom: 0.15rem;
+}
+
+.member-pass-meta strong {
+  display: block;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.member-pass-meta span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.streak-meter-box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.streak-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.streak-meter-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.streak-meter-fill {
+  height: 100%;
+  width: 68%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c59b52 0%, #f0d8a4 100%);
+}
+
+.pass-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.pass-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.pass-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.pass-stat span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Edit Profile Panel */
+.edit-profile-panel {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.edit-profile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.edit-profile-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.edit-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.badges-chips {
+  margin-top: 1.25rem;
+}
+
+/* Profile Dashboard Tabs */
+.profile-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.profile-tab {
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: var(--cursor-hover);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  transition: transform 0.22s var(--ease), background 0.22s ease, color 0.22s ease;
+}
+
+.profile-tab:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.profile-tab.active {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  box-shadow: 0 10px 24px var(--btn-primary-shadow);
+}
+
+.profile-panel {
+  display: none;
+}
+
+.profile-panel.active {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.profile-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Skill Bars */
+.skill-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.15rem;
+}
+
+.skill-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.skill-track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grad-brand);
+}
+
+/* Track & Certificate Cards */
+.track-list,
+.cert-list {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1.15rem;
+}
+
+.track-item,
+.cert-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.track-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.track-item small,
+.cert-card small {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.cert-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-top: 0.2rem;
+}
+
+/* Activity & Goals */
+.activity-timeline {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.15rem;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.95rem;
+  align-items: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.activity-item p {
+  margin: 0.22rem 0 0;
+  font-size: 0.86rem;
+}
+
+.activity-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 22%, transparent);
+}
+
+.goal-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: var(--cursor-hover);
+}
+
+.goal-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--coral);
+  flex-shrink: 0;
+}
+
+.goal-item.is-done span {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.channel-actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 980px) {
+  .profile-hero-grid,
+  .profile-panel.active {
+    grid-template-columns: 1fr;
+  }
+}
